@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Откройте капсулу времени: {{ capsule.title }}</h2>
+    <p>Эта капсула готова к открытию! Введите пароль, чтобы увидеть содержимое.</p>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="password">Пароль капсулы:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Открыть капсулу</button>
+    </form>
+</div>
+{% endblock %}

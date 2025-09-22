@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h2>Безопасное хранилище Time Capsule</h2>
+    <p>Храните свои секреты в безопасности, пока не наступит будущее!</p>
+    
+    {% if not session.username %}
+        <div class="auth-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Зарегистрироваться</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Вход</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="public-capsules">
+    <h3>Публичные временные капсулы</h3>
+    {% if public_capsules %}
+        <div class="capsule-grid">
+            {% for capsule in public_capsules %}
+                <div class="capsule-card">
+                    <h4>{{ capsule.title }}</h4>
+                    <p>Откроется: {{ capsule.open_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                    <!-- <p class="sealed">🔒 Запечатано до даты открытия</p> -->
+                    {% if capsule.open_date > now %}
+                        <span class="sealed">🔒 Запечатано до даты открытия</span>
+                    {% else %}
+                        <span class="open">🔓 Готова к открытию</span>
+                    {% endif %}
+                    <p class="hint">Открыть капсулу может только ее создатель</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Нет доступных общественных капсул.</p>
+    {% endif %}
+</div>
+{% endblock %}

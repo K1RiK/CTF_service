@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="capsule-view">
+    <h2>{{ capsule.title }}</h2>
+    <div class="capsule-meta">
+        <p>Откроется: {{ now.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p>Создано: {{ capsule.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+    </div>
+    
+    <div class="message-content">
+        <h3>Секретное сообщение:</h3>
+        <div class="message-box">
+            {{ message|safe }}
+        </div>
+    </div>
+    
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Вернутся к капсулам</a>
+</div>
+{% endblock %}

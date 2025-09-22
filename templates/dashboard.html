@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Мои временные капсулы</h2>
+    <a href="{{ url_for('create_capsule') }}" class="btn btn-primary">Создать новую капсулу</a>
+</div>
+
+{% if my_capsules %}
+    <div class="capsule-grid">
+        {% for capsule in my_capsules %}
+            <div class="capsule-card {% if capsule.open_date > now %}sealed{% else %}openable{% endif %}">
+                <h4>{{ capsule.title }}</h4>
+                <p>Откроется: {{ capsule.open_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                <p>Статус: 
+                    {% if capsule.open_date > now %}
+                        <span class="sealed">🔒 Запечатанна</span>
+                    {% else %}
+                        <span class="open">🔓 Готова к открытию</span>
+                    {% endif %}
+                </p>
+                <a href="{{ url_for('view_capsule', capsule_id=capsule.id) }}" class="btn btn-small">
+                    {% if capsule.open_date > now %}Посмотреть информацию{% else %}Открыть капсулу{% endif %}
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Вы еще не создали ни одной капсулы времени.</p>
+    <a href="{{ url_for('create_capsule') }}" class="btn btn-primary">Создайте свою первую капсулу</a>
+{% endif %}
+{% endblock %}

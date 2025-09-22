@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Создать капсулу времени</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="title">Название капсулы:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Секретное сообщение:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <small>
+                Введите здесь ваше секретное сообщение. Опытные пользователи могут использовать формат pickle, начинающийся с «pickle:»
+            </small>
+        </div>
+        
+        <div class="form-group">
+            <label for="open_date">Дата открытия:</label>
+            <input type="datetime-local" id="open_date" name="open_date" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Пароль капсулы:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        
+        <div class="form-group checkbox">
+            <input type="checkbox" id="is_public" name="is_public">
+            <label for="is_public">Сделать эту капсулу общедоступной (видимой для всех)</label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Создать капсулу</button>
+    </form>
+</div>
+{% endblock %}

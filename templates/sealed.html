@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="sealed-container">
+    <h2>🔒 Капсула закрыта</h2>
+    <div class="sealed-message">
+        <p>Капсула "<strong>{{ capsule.title }}</strong>" запечатана до:</p>
+        <p class="open-date">{{ capsule.open_date.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+        <p>Разблокировать эту капсулу можно только после указанной даты.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Вернутся к капсулам</a>
+</div>
+{% endblock %}
